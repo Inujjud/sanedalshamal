@@ -221,6 +221,7 @@
     var dh = document.documentElement.scrollHeight - window.innerHeight;
     progEl.style.transform = 'scaleX(' + (dh > 0 ? Math.min(1, y / dh) : 0).toFixed(4) + ')';
     maniUpdate();
+    if (current === 'projects') stackUpdate();
     if (!reduce) {
       var vh = window.innerHeight;
       $$('.view.on .par').forEach(function (im) {
@@ -280,6 +281,15 @@
     for (var k = 0; k < maniW.length; k++) maniW[k].classList.toggle('lit', reduce || k < n);
   }
   var progEl = $('#prog');
+  /* تراكم بطاقات المشاريع */
+  function stackUpdate() {
+    var vh = window.innerHeight, cs = $$('.chap').filter(function (c) { return !c.classList.contains('off'); });
+    cs.forEach(function (c, i) {
+      var nx = cs[i + 1], p = 0;
+      if (nx && !reduce) p = Math.max(0, Math.min(1, 1 - nx.getBoundingClientRect().top / vh));
+      c.style.setProperty('--p', p.toFixed(3));
+    });
+  }
 
   /* تصنيف المشاريع */
   $('#chips').addEventListener('click', function (e) {
@@ -291,6 +301,7 @@
       p.classList.toggle('off', off);
       if (!off) p.classList.add('in');
     });
+    stackUpdate();
   });
 
   /* معرض الصور */
