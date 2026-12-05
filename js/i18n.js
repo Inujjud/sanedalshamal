@@ -7,6 +7,7 @@ window.SANED_EN = {
   "الخدمات": "Services",
   "المشاريع": "Projects",
   "تواصل معنا": "Contact",
+  "تسجيل العملاء": "Client sign-up",
   "العلا · المملكة العربية السعودية": "AlUla · Saudi Arabia",
   "للمكان هيبته": "The land has its presence.",
   "ولنا": "We bring the",
