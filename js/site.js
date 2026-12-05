@@ -202,6 +202,21 @@
   }
   window.addEventListener('hashchange', go);
 
+  /* ───── تأجير المعدات: قائمة تبدّل صورة العرض ───── */
+  (function () {
+    var tabs = $$('.eqx-t'), slides = $$('.eqx-s'), list = $('.eqx-list');
+    if (!tabs.length) return;
+    function pick(i) {
+      tabs.forEach(function (t, k) { t.classList.toggle('on', k === i); t.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
+      slides.forEach(function (s, k) { s.classList.toggle('on', k === i); });
+      var t = tabs[i]; if (list.scrollWidth > list.clientWidth && t.scrollIntoView) t.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { pick(i); });
+      t.addEventListener('mouseenter', function () { if (window.matchMedia('(hover:hover)').matches) pick(i); });
+    });
+  })();
+
 
   /* القائمة */
   var burger = $('#burger');

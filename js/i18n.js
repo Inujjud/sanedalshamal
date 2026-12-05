@@ -8,6 +8,8 @@ window.SANED_EN = {
   "المشاريع": "Projects",
   "تواصل معنا": "Contact",
   "تسجيل العملاء": "Client sign-up",
+  "معدات جاهزة لموقع العمل": "Equipment ready for the job site",
+  "المعدات": "Equipment",
   "اطلب عبر واتساب": "Request on WhatsApp",
   "٠١": "01", "٠٢": "02", "٠٣": "03", "٠٤": "04", "٠٥": "05", "٠": "0",
   "تأجير المعدات": "Equipment rental",
