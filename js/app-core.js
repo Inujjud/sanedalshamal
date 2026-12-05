@@ -107,7 +107,7 @@ function invoiceDoc(inv,items,cust,seller,payments){
 /* ---------- sign-in (email + one-time code) ---------- */
 function mountAuth(root,{title,lead,onDone}){
   let email='';
-  const shell=inner=>`<div class="auth"><div class="side"><img src="img/mark.png" alt=""><h1>ساند الشمال<br><em>للمقاولات</em></h1><p>${h(lead)}</p></div><div class="box">${inner}<p class="mut" style="margin-top:28px;font-size:.85rem"><a href="index.html">العودة إلى الموقع</a></p></div></div>`;
+  const shell=inner=>`<div class="auth"><div class="side"><img src="img/mark.png" alt=""><h1>ساند الشمال<br><em>للخدمات التجارية</em></h1><p>${h(lead)}</p></div><div class="box">${inner}<p class="mut" style="margin-top:28px;font-size:.85rem"><a href="index.html">العودة إلى الموقع</a></p></div></div>`;
   const step1=()=>{
     root.innerHTML=shell(`<h2>${h(title)}</h2><i class="bar"></i><p class="mut">يُرسل رمز تحقق إلى البريد الإلكتروني عند كل دخول، دون الحاجة إلى كلمة مرور.</p>
     <form id="f1"><label class="f"><span>البريد الإلكتروني</span><input type="email" name="email" required autocomplete="email" dir="ltr" placeholder="name@example.com" value="${h(email)}"></label><button class="btn gold">إرسال رمز التحقق</button></form>`);

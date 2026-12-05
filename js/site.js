@@ -1,4 +1,4 @@
-/* ساند الشمال للمقاولات — منطق الموقع */
+/* ساند الشمال للخدمات التجارية — منطق الموقع */
 (function () {
   'use strict';
 
@@ -159,7 +159,7 @@
   }
 
   /* ───── التنقل بين الصفحات ───── */
-  var VIEWS = ['home', 'about', 'services', 'projects', 'contact'];
+  var VIEWS = ['home', 'about', 'services', 'projects', 'equipment', 'contact'];
   var curtain = $('#curtain'), nav = $('#nav'), current = null, busy = false;
   function route() { var h = (location.hash || '').replace('#', ''); return VIEWS.indexOf(h) > -1 ? h : 'home'; }
   function show(name) {
@@ -170,7 +170,7 @@
     setTitle();
   }
   function setTitle() {
-    var a = { home: 'ساند الشمال للمقاولات | العلا', about: 'من نحن | ساند الشمال', services: 'الخدمات | ساند الشمال', projects: 'المشاريع | ساند الشمال', contact: 'تواصل معنا | ساند الشمال' };
+    var a = { home: 'ساند الشمال للخدمات التجارية | العلا', about: 'من نحن | ساند الشمال', services: 'الخدمات | ساند الشمال', projects: 'المشاريع | ساند الشمال', equipment: 'تأجير المعدات | ساند الشمال', contact: 'تواصل معنا | ساند الشمال' };
     document.title = (LANG === 'en' && EN.__titles ? EN.__titles : a)[current] || a.home;
   }
   function setLang(l, save) {
@@ -201,6 +201,7 @@
     }, 580);
   }
   window.addEventListener('hashchange', go);
+
 
   /* القائمة */
   var burger = $('#burger');
